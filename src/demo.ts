@@ -1,4 +1,4 @@
-import type { CatalogRow } from "./catalog.ts";
+import type { CatalogRow } from "./catalog/search.ts";
 
 type DemoId = "tea" | "mug" | "planter";
 export type Answer = "yes" | "no" | "unknown";

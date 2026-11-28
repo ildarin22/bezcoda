@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { findRows } from "../src/catalog.ts";
-import { parseCatalog } from "../src/catalog-data.ts";
+import { findRows } from "../src/catalog/search.ts";
+import { parseCatalog } from "../src/catalog/load.ts";
 import { demoFor, demoStep, manualResult } from "../src/demo.ts";
 
 const rows = parseCatalog(readFileSync(new URL("../data/perechen.csv", import.meta.url), "utf8"));

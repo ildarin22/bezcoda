@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
-import { findRows, groups, type CatalogRow, type Group } from "../../src/catalog";
+import { findRows, groups, type CatalogRow, type Group } from "@/src/catalog/search";
 import { demoFor, demos, demoStep, manualResult, sourceUrl, statuses, type Answer } from "../../src/demo";
 
 const demoIcons = [Flame, Coffee, Flower2];
@@ -18,7 +18,7 @@ const choices = [
 
 type Session = { title: string; row?: CatalogRow; demo?: typeof demos[number]["id"] };
 
-export function Check({ rows }: { rows: CatalogRow[] }) {
+export function Check({ rows, checkedAt }: { rows: CatalogRow[]; checkedAt: string }) {
   const [mode, setMode] = useState<"check" | "catalog">("check");
   const [query, setQuery] = useState("");
   const [catalogQuery, setCatalogQuery] = useState("");
@@ -179,7 +179,7 @@ export function Check({ rows }: { rows: CatalogRow[] }) {
                     </dl>}
                     {session.row?.note && <p className="result-note">{session.row.note}</p>}
                     <p className="basis"><a href={sourceUrl} target="_blank" rel="noreferrer">{result.basis}</a><br />
-                      Сверка текстовых копий · 27 ноября 2026 г.</p>
+                      Сверка текстовых копий · {new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "UTC" }).format(new Date(session.row?.checked_at ?? checkedAt))}</p>
                     <p className="result-note">Тестовая карточка. Применимость к вашему изделию требует сверки.</p>
                   </article>
                   <button type="button" className="primary offer-button" onClick={() => setOffer(!offer)} aria-expanded={offer} aria-controls="offer">Разобрать ассортимент за 990 ₽</button>

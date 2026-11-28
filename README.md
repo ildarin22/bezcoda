@@ -24,3 +24,9 @@ npm test
 npm run lint
 npm run build
 ```
+
+## Структура и настройки
+
+В `app/` находятся страницы, в `src/catalog/` — поиск и загрузка каталога. Для следующих этапов выделены `src/rules/` (граф вопросов), `src/engine/` (расчёт результата) и `src/model/` (разбор текста). Серверные настройки собраны в `src/server/config.ts`.
+
+Для локального запуска достаточно команд выше. Переменные окружения необязательны. Флаги `MODEL_ENABLED` и `PHOTO_ENABLED` по умолчанию выключены. Для будущих подключений предусмотрены `MODEL_PROVIDER`, `MODEL_API_KEY`, `MODEL_BASE_URL`, `DATABASE_URL` и `SESSION_SECRET`. Пояснения к каждой настройке приведены в [.env.example](.env.example).

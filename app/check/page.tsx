@@ -1,6 +1,6 @@
-import { loadCatalog } from "../../src/catalog-data";
+import { loadCatalog, catalogCheckedAt } from "@/src/catalog/load";
 import { Check } from "./check";
 
 export default function CheckPage() {
-  return <Check rows={loadCatalog()} />;
+  return <Check rows={loadCatalog()} checkedAt={catalogCheckedAt} />;
 }
